@@ -12,7 +12,7 @@ Schritte:
 ```
 # sudo vi /etc/systemd/system/docker-tcp.socket
 ```
-die Datei soll folgendes beinhalten:
+  die Datei soll folgendes beinhalten:
 ```
 [Unit]
 Description="Docker Socket for the API"
@@ -23,7 +23,7 @@ Service=docker.service
 [Install]
 WantedBy=sockets.target
 ```
-* Socket aktivieren und Docker-Dienst neu starten:
+  - Socket aktivieren und Docker-Dienst neu starten:
 ```
 sudo systemctl enable docker-tcp.socket
 sudo systemctl enable docker.socket
@@ -36,11 +36,11 @@ sudo systemctl start docker
 
 - Intellij Docker-Plugin installieren (File → Settings → Plugins)
 
-... Bild folgt ...
+  ... Bild folgt ...
  
 - Eine Tomcat-Applikation als Projekt anlegen/laden (eine Beilspiel-Applikation folgt…)
 
 - Docker Run konfigurieren (Run → Edit Configuration… → + → Docker Deployment)
 
-... Bild folgt ... 
+  ... Bild folgt ... 
 
