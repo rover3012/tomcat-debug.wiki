@@ -5,7 +5,12 @@ Die Community Edition unterstützt Java EE – Technologien nicht. Mit z.B. Mave
 Schritte:
 
 1. Docker Installieren. Eine Anleitung findet man z.B. hier: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-16-04
-2. 
+
+2. Docker-Socket einrichten:
+* Die Socket-Datei als root anlegen/ändern 
+```
+# sudo vi /etc/systemd/system/docker-tcp.socket
+```
 
 3. Ein Tomcat-Image bauen (oder z.B. mein tomcat-debug herunterladen und bauen :-)).
 
