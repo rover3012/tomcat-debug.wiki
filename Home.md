@@ -7,6 +7,7 @@ Schritte:
 1. Docker Installieren. Eine Anleitung findet man z.B. hier: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-16-04
 
 2. Docker-Socket einrichten (z.B. mit dem Port 2376):
+
 * Die Socket-Datei als root anlegen/ändern 
 ```
 # sudo vi /etc/systemd/system/docker-tcp.socket
