@@ -8,7 +8,7 @@ Schritte:
 
 - Docker-Socket einrichten (z.B. mit dem Port 2376):
 
--- Die Socket-Datei als root anlegen/ändern 
+  - Die Socket-Datei als root anlegen/ändern 
 ```
 # sudo vi /etc/systemd/system/docker-tcp.socket
 ```
