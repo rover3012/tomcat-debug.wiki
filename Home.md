@@ -23,7 +23,7 @@ Service=docker.service
 [Install]
 WantedBy=sockets.target
 ```
-   - Socket aktivieren und Docker-Dienst neu starten:
+- Socket aktivieren und Docker-Dienst neu starten:
 ```
 sudo systemctl enable docker-tcp.socket
 sudo systemctl enable docker.socket
