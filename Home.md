@@ -6,10 +6,29 @@ Schritte:
 
 1. Docker Installieren. Eine Anleitung findet man z.B. hier: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-16-04
 
-2. Docker-Socket einrichten:
+2. Docker-Socket einrichten (z.B. mit dem Port 2376):
 * Die Socket-Datei als root anlegen/ändern 
 ```
 # sudo vi /etc/systemd/system/docker-tcp.socket
+```
+die Datei soll folgendes beinhalten:
+```
+[Unit]
+Description="Docker Socket for the API"
+[Socket] 
+ListenStream=2376
+BindIPv6Only=both 
+Service=docker.service 
+[Install]
+WantedBy=sockets.target
+```
+* Socket aktivieren und Docker-Dienst neu starten:
+```
+sudo systemctl enable docker-tcp.socket
+sudo systemctl enable docker.socket
+sudo systemctl stop docker
+sudo systemctl start docker-tcp.socket
+sudo systemctl start docker
 ```
 
 3. Ein Tomcat-Image bauen (oder z.B. mein tomcat-debug herunterladen und bauen :-)).
