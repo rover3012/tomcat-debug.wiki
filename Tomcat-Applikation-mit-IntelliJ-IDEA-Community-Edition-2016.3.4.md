@@ -48,3 +48,24 @@ sudo systemctl start docker
 ![Konfiguration mit Dockerfile](https://cloud.githubusercontent.com/assets/25439654/23524803/87d39e6e-ff8c-11e6-97ef-2ba87dcb3f09.png)
 
 Unter "Before launch:..." trägt man Maven-Befehl ein, "prepare-package war:exploded" schlisst Erstellung der WAR-Datei aus, der Container startet schneller.
+- Unter "Container" steht Pfad zu JSON-Datei die Ports definiert:
+![Pfad zu Konfig-JSON-Datei](https://cloud.githubusercontent.com/assets/25439654/23525810/0130d9fe-ff90-11e6-8202-3e0be44bcce6.png)
+Die JSON-Datei:
+```
+{
+  "_comment": "FOR DETAILED FORMAT LOOK AT https://docs.docker.com/reference/api/docker_remote_api_v1.16/#create-a-container",
+  "AttachStdin": true,
+  "OpenStdin": true,
+  "ExposedPorts": {
+    "8080/tcp": {},
+    "8000/tcp": {}
+  },
+  "HostConfig": {
+    "PortBindings": {
+      "8000/tcp": [{ "HostPort": "8000", "HostIp":"0.0.0.0" }],
+      "8080/tcp": [{ "HostPort": "8080", "HostIp":"0.0.0.0" }]
+
+    }
+  }
+}
+```
