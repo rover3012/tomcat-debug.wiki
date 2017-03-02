@@ -41,8 +41,10 @@ sudo systemctl start docker
 - Eine Tomcat-Applikation als Projekt anlegen/laden (eine Beilspiel-Applikation folgt…)
 
 - Docker Run konfigurieren (Run → Edit Configuration… → + → Docker Deployment)
-
  ![Konfiguration mit docker-compose](https://cloud.githubusercontent.com/assets/25439654/23524802/852f94ce-ff8c-11e6-81b9-3b16d6cf0de6.png)
+- Zugriff auf Docker-Dienst einrichten (unter Docker-Server):
+![Docker-Dienst API ](https://cloud.githubusercontent.com/assets/25439654/23525069/782c00a4-ff8d-11e6-8eef-5cd8fe2cb654.png)
 - Oder Konfiguration mit Dockerfile:
 ![Konfiguration mit Dockerfile](https://cloud.githubusercontent.com/assets/25439654/23524803/87d39e6e-ff8c-11e6-97ef-2ba87dcb3f09.png)
 
+Unter "Before launch:..." trägt man Maven-Befehl ein, "prepare-package war:exploded" schlisst Erstellung der WAR-Datei aus, der Container startet schneller.
