@@ -2,13 +2,13 @@
 
 Die Community Edition unterstützt Java EE – Technologien nicht. Mit z.B. Maven ist es möglich so eine Applikation zu bauen, debuggen ist aber nach meinem Wissensstand so nicht möglich. Diese Einschränkung kann man mit einem Docker-Container umgehen. 
 
-Schritte:
+Mit folgenden Schritten richtet man die Debugging im Docker-Container ein.
 
 - Docker Installieren. Eine Anleitung findet man z.B. hier: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-16-04
 
 - Docker-Socket einrichten (z.B. mit dem Port 2376):
 
-  - Die Socket-Datei als root anlegen/ändern 
+  - Die Socket-Datei als **root** anlegen/ändern 
 ```
 # sudo vi /etc/systemd/system/docker-tcp.socket
 ```
@@ -25,11 +25,11 @@ WantedBy=sockets.target
 ```
 - Socket aktivieren und Docker-Dienst neu starten:
 ```
-sudo systemctl enable docker-tcp.socket
-sudo systemctl enable docker.socket
-sudo systemctl stop docker
-sudo systemctl start docker-tcp.socket
-sudo systemctl start docker
+# sudo systemctl enable docker-tcp.socket
+# sudo systemctl enable docker.socket
+# sudo systemctl stop docker
+# sudo systemctl start docker-tcp.socket
+# sudo systemctl start docker
 ```
 
 - Ein Tomcat-Image bauen (oder z.B. mein tomcat-debug herunterladen und bauen :-)).
@@ -60,6 +60,7 @@ COPY ./target/<app_name>-1.0.0/ /usr/local/tomcat/webapps/<app_name>/
 ```
 - Unter "Container" steht Pfad zu JSON-Datei die Ports definiert:
 ![Pfad zu Konfig-JSON-Datei](https://cloud.githubusercontent.com/assets/25439654/23525810/0130d9fe-ff90-11e6-8202-3e0be44bcce6.png)
+
 Die JSON-Datei:
 ```
 {
@@ -81,7 +82,8 @@ Die JSON-Datei:
 ```
 - Konfiguration mit Docker-Compose
  ![Konfiguration mit docker-compose](https://cloud.githubusercontent.com/assets/25439654/23524802/852f94ce-ff8c-11e6-81b9-3b16d6cf0de6.png)
-docker-compose.yml
+
+Die docker-compose.yml -Datei kann wie folgt aussehen:
 ```
 version: '2'
 services:
@@ -93,5 +95,7 @@ services:
       - ./target/<app_name>-1.0.0:/usr/local/tomcat/webapps/<app_name>
 ```
 
-Da bei Docker-compose kein Docker-Image gebaut wird, startet der Container schneller, es soll aber Remote-Debug konfiguriert werden und einschließend nach dem Container-Start gestartet werden (unter Run...).
+Da bei Docker-compose kein Docker-Image gebaut wird, startet der Container schneller, es soll aber Remote-Debug konfiguriert und einschließend nach dem Container-Start gestartet werden (unter Run...).
 ![Remote-Debug Konfiguration](https://cloud.githubusercontent.com/assets/25439654/23526205/8a0303d2-ff91-11e6-94bd-94ccb199f9b3.png) 
+
+Viel Spaß!
