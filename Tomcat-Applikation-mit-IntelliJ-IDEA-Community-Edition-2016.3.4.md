@@ -40,14 +40,24 @@ sudo systemctl start docker
  
 - Eine Tomcat-Applikation als Projekt anlegen/laden (eine Beilspiel-Applikation folgt…)
 
-- Docker Run konfigurieren (Run → Edit Configuration… → + → Docker Deployment)
- ![Konfiguration mit docker-compose](https://cloud.githubusercontent.com/assets/25439654/23524802/852f94ce-ff8c-11e6-81b9-3b16d6cf0de6.png)
-- Zugriff auf Docker-Dienst einrichten (unter Docker-Server):
-![Docker-Dienst API ](https://cloud.githubusercontent.com/assets/25439654/23525069/782c00a4-ff8d-11e6-8eef-5cd8fe2cb654.png)
-- Oder Konfiguration mit Dockerfile:
+- Docker Run konfigurieren (Run → Edit Configuration… → + → Docker Deployment):
+-- Konfiguration mit Dockerfile:
 ![Konfiguration mit Dockerfile](https://cloud.githubusercontent.com/assets/25439654/23524803/87d39e6e-ff8c-11e6-97ef-2ba87dcb3f09.png)
 
 Unter "Before launch:..." trägt man Maven-Befehl ein, "prepare-package war:exploded" schlisst Erstellung der WAR-Datei aus, der Container startet schneller.
+
+- Zugriff auf Docker-Dienst einrichten (unter Docker-Server):
+![Docker-Dienst API ](https://cloud.githubusercontent.com/assets/25439654/23525069/782c00a4-ff8d-11e6-8eef-5cd8fe2cb654.png)
+Der Port soll gleich mit dem Port aus der Datei **/etc/systemd/system/docker-tcp.socket** sein.
+
+Dockerfile:
+```
+FROM tomcat-debug
+#App-Verzeichnis im Container anlegen
+RUN mkdir /usr/local/tomcat/webapps/<app_name>
+# Applikation in den Container kopieren
+COPY ./target/<app_name>-1.0.0/ /usr/local/tomcat/webapps/<app_name>/
+```
 - Unter "Container" steht Pfad zu JSON-Datei die Ports definiert:
 ![Pfad zu Konfig-JSON-Datei](https://cloud.githubusercontent.com/assets/25439654/23525810/0130d9fe-ff90-11e6-8202-3e0be44bcce6.png)
 Die JSON-Datei:
@@ -69,3 +79,19 @@ Die JSON-Datei:
   }
 }
 ```
+- Konfiguration mit Docker-Compose
+ ![Konfiguration mit docker-compose](https://cloud.githubusercontent.com/assets/25439654/23524802/852f94ce-ff8c-11e6-81b9-3b16d6cf0de6.png)
+docker-compose.yml
+```
+version: '2'
+services:
+  docker_test:
+    ports:
+      - "8080:8080"
+      - "8000:8000"
+    volumes:
+      - ./target/<app_name>-1.0.0:/usr/local/tomcat/webapps/<app_name>
+```
+
+Da bei Docker-compose kein Docker-Image gebaut wird, startet der Container schneller, es soll aber Remote-Debug konfiguriert werden und einschließend nach dem Container-Start gestartet werden (unter Run...).
+![Remote-Debug Konfiguration](https://cloud.githubusercontent.com/assets/25439654/23526205/8a0303d2-ff91-11e6-94bd-94ccb199f9b3.png) 
