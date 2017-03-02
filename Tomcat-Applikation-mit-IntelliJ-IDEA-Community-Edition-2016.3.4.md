@@ -42,5 +42,7 @@ sudo systemctl start docker
 
 - Docker Run konfigurieren (Run → Edit Configuration… → + → Docker Deployment)
 
-  ... Bild folgt ... 
+ ![Konfiguration mit docker-compose](https://cloud.githubusercontent.com/assets/25439654/23524802/852f94ce-ff8c-11e6-81b9-3b16d6cf0de6.png)
+- Oder Konfiguration mit Dockerfile:
+![Konfiguration mit Dockerfile](https://cloud.githubusercontent.com/assets/25439654/23524803/87d39e6e-ff8c-11e6-97ef-2ba87dcb3f09.png)
 
