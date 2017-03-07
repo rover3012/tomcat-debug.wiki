@@ -39,7 +39,7 @@ WantedBy=sockets.target
   ![Docker-Plugin installieren](https://cloud.githubusercontent.com/assets/25439654/23524466/09b7cba0-ff8b-11e6-95a0-09b724ced6f1.png)
 Hier natürlich auf "Install" klicken :-)
  
-- Eine Tomcat-Applikation als Projekt anlegen/laden (eine Beispiel-Applikation folgt…)
+- Eine Tomcat-Applikation als Projekt anlegen/laden (eine Beispiel-Applikation https://github.com/rover3012/dockerTest)
 
 - Docker Run konfigurieren (Run → Edit Configuration… → + → Docker Deployment):
 -- Konfiguration mit Dockerfile:
