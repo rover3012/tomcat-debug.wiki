@@ -89,6 +89,7 @@ Die docker-compose.yml-Datei kann wie folgt aussehen:
 version: '2'
 services:
   docker_test:
+    image: tomcat-debug
     ports:
       - "8080:8080"
       - "8000:8000"
